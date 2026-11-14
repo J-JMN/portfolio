@@ -367,6 +367,20 @@ html {
   }
 }
 
+@keyframes start-project-attention {
+  0%,
+  70%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(122 108 255 / 0);
+  }
+  78% {
+    box-shadow: 0 0 0 0 rgb(122 108 255 / 0.45);
+  }
+  94% {
+    box-shadow: 0 0 0 0.75rem rgb(122 108 255 / 0);
+  }
+}
+
 @keyframes mobile-menu-enter {
   from {
     opacity: 0;
@@ -428,6 +442,13 @@ html {
   .hero-corner-pulse {
     animation: hero-corner-pulse 2s ease-in-out infinite;
     will-change: opacity;
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .start-project-cta {
+    animation: start-project-attention 5s ease-out infinite;
   }
 }
 

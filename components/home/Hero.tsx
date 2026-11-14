@@ -74,7 +74,7 @@ export default function Hero() {
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full px-8 h-12 text-base hover:bg-secondary/50"
+              className="start-project-cta rounded-full px-8 h-12 text-base hover:bg-secondary/50"
               asChild
             >
               <Link href="/contact">Start a Project</Link>

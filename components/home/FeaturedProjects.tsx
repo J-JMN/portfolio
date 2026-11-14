@@ -8,7 +8,7 @@ import GlowDivider from "@/components/decor/GlowDivider";
 import { cn } from "@/lib/utils";
 
 export default function FeaturedProjects() {
-  const featuredProjects = projects.filter((project) => project.featured).slice(0, 2);
+  const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 
   return (
     <section className="defer-render relative bg-secondary/20 py-20">
