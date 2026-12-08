@@ -1,0 +1,201 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-enter] {
+    animation: page-arrive 820ms var(--reveal-ease) backwards;
+  }
+
+  .home-hero-copy[data-page-enter] {
+    animation: none;
+  }
+
+  .home-hero-copy h1 span {
+    animation: hero-phrase 1120ms var(--reveal-ease) backwards;
+    animation-delay: 110ms;
+  }
+
+  .home-hero-copy h1 span + span {
+    animation-delay: 310ms;
+  }
+
+  .home-hero-copy .hero-description {
+    animation: page-arrive 900ms var(--reveal-ease) 430ms backwards;
+  }
+
+  .home-hero .project-cta {
+    position: relative;
+    animation: project-cta-lift 970ms var(--reveal-ease) 1450ms 2;
+  }
+
+  .home-hero .project-cta::after {
+    position: absolute;
+    inset: -2px;
+    content: "";
+    border: 1px solid var(--primary);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: project-cta-ripple 970ms var(--ease-out) 1450ms 2;
+  }
+
+  .project-cta:is(:hover, :focus-visible) svg.lucide-arrow-up-right {
+    transform: translate(3px, -3px);
+  }
+
+  .home-hero-art img,
+  .page-banner-art {
+    animation: artwork-settle 1260ms var(--reveal-ease) backwards;
+  }
+
+  [data-reveal][data-in-view] {
+    animation: scroll-arrive 850ms var(--reveal-ease) backwards;
+  }
+
+  :is(.project-grid, .testimonial-grid, .about-layout)
+    > [data-in-view]:nth-child(even) {
+    animation-delay: 115ms;
+  }
+
+  [data-reveal="sequence"] > [data-in-view] {
+    animation: point-arrive 760ms var(--reveal-ease) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  .step-list > li[data-in-view]:not(:last-child)::before {
+    animation: draw-step-line 760ms var(--reveal-ease) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 155ms);
+  }
+
+  .service-navigation[data-open="true"] a {
+    animation: menu-item-drop 390ms var(--reveal-ease) backwards;
+  }
+
+  .service-navigation a:nth-child(2) {
+    animation-delay: 55ms;
+  }
+
+  .service-navigation a:nth-child(3) {
+    animation-delay: 110ms;
+  }
+
+  .faq-list details[open] p {
+    animation: page-arrive 490ms var(--reveal-ease) backwards;
+  }
+
+  .faq-icon svg,
+  [data-slot="button"] svg,
+  .arrow-button svg {
+    transition: transform 300ms var(--ease-out);
+  }
+
+  :is(
+      [data-slot="button"],
+      .project-card-link,
+      .service-tile,
+      .partnership-tile
+    ):hover
+    svg.lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 760px) {
+    .site-nav[data-open="true"] > * {
+      animation: menu-item-drop 520ms var(--reveal-ease) backwards;
+      animation-delay: 45ms;
+    }
+
+    .site-nav[data-open="true"] > :nth-child(2) {
+      animation-delay: 140ms;
+    }
+
+    .site-nav[data-open="true"] > :nth-child(3) {
+      animation-delay: 235ms;
+    }
+
+    .site-nav[data-open="true"] > :nth-child(4) {
+      animation-delay: 330ms;
+    }
+
+    .site-nav[data-open="true"] > :nth-child(5) {
+      animation-delay: 425ms;
+    }
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0.38;
+    transform: translateY(0.42rem);
+  }
+}
+
+@keyframes hero-phrase {
+  from {
+    opacity: 0.22;
+    transform: translateY(0.66rem);
+  }
+}
+
+@keyframes point-arrive {
+  from {
+    opacity: 0.28;
+    transform: translateY(0.55rem);
+  }
+}
+
+@keyframes artwork-settle {
+  from {
+    opacity: 0.48;
+    scale: 1.025;
+  }
+}
+
+@keyframes scroll-arrive {
+  from {
+    opacity: 0.36;
+    transform: translateY(0.67rem);
+  }
+}
+
+@keyframes draw-step-line {
+  from {
+    scale: 0 0;
+    opacity: 0.45;
+  }
+}
+
+@keyframes menu-item-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.48rem);
+  }
+}
+
+@keyframes project-cta-lift {
+  25% {
+    translate: 0 -0.33rem;
+    scale: 1.055;
+  }
+  45% {
+    translate: 0 -0.23rem;
+    scale: 1.035;
+  }
+  72%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes project-cta-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  23% {
+    opacity: 0.82;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18, 1.45);
+  }
+}

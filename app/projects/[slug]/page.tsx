@@ -2,17 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Quote } from "lucide-react";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import FadeIn from "@/components/animations/FadeIn";
+import { ArrowLeft, ArrowUpRight, Quote } from "lucide-react";
+import QuickContact from "@/components/home/QuickContact";
 import StructuredData from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
-import {
-  clientEngagements,
-  clientTestimonials,
-  projects,
-} from "@/lib/data";
+import { clientEngagements, clientTestimonials, projects } from "@/lib/data";
 import { createBreadcrumbStructuredData } from "@/lib/structured-data";
 
 type ProjectPageProps = {
@@ -46,7 +40,7 @@ const projectOverviews: Record<
     challenge:
       "Stratedge Solutions needed more than a brochure site. Its expertise, discovery-call scheduling, enquiries, publishing, and internal content management had to work as one credible experience.",
     solution:
-      "INTAVOR designed and built the public experience, a guided booking flow, transactional email handling, publishing tools, and a private dashboard for content and incoming enquiries.",
+      "INTAVOR designed and built the public experience, a guided booking flow, automatic emails, publishing tools, and a private area for staff to manage content and incoming enquiries.",
     impact:
       "The consultancy now presents its value and handles key client-facing workflows through one connected platform, reducing friction between interest, enquiry, and conversation.",
   },
@@ -115,9 +109,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
-  params,
-}: ProjectPageProps) {
+export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
@@ -137,196 +129,108 @@ export default async function ProjectDetailPage({
     { name: project.title, path: `/projects/${project.slug}` },
   ]);
 
+  const overview = projectOverviews[project.id];
+
   return (
     <>
       <StructuredData data={breadcrumbData} />
-      <main className="min-h-screen bg-background overflow-x-hidden">
-        <Navbar />
-
-        <section className="pt-32 pb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-3xl -z-10 rounded-full" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 blur-3xl -z-10 rounded-full" />
-
-          <div className="container mx-auto px-4 md:px-6">
-            <FadeIn>
-              <Button variant="ghost" asChild className="mb-8 -ml-4">
-                <Link href="/projects">
-                  <ArrowLeft className="mr-2 w-4 h-4" />
-                  Back to Work
-                </Link>
-              </Button>
-            </FadeIn>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-              <FadeIn direction="right">
-                <div className="relative aspect-video rounded-2xl overflow-hidden bg-muted shadow-2xl">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} website designed and developed by INTAVOR`}
-                    fill
-                    sizes="(min-width: 1280px) 560px, (min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-              </FadeIn>
-
-              <FadeIn direction="left">
-                <div className="space-y-6">
-                  <div>
-                    <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-                      {project.title}
-                    </h1>
-                    <p className="text-lg text-foreground/80 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-border/60 bg-card/40 p-5">
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                        Sector
-                      </dt>
-                      <dd className="mt-1.5 font-medium">{project.sector}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                        Engagement
-                      </dt>
-                      <dd className="mt-1.5 font-medium">
-                        {engagement ? (
-                          <span className="inline-flex items-center gap-2 text-[#8be8ce]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#8be8ce]" />
-                            Delivered · {engagement.status}
-                          </span>
-                        ) : (
-                          "Independent build"
-                        )}
+      <main id="main-content" tabIndex={-1}>
+        <section className="case-header">
+          <div className="site-shell">
+            <Link href="/projects" className="back-link">
+              <ArrowLeft size={17} aria-hidden="true" /> All work
+            </Link>
+            <div className="case-intro" data-page-enter>
+              <div>
+                <p className="case-sector">{project.sector}</p>
+                <h1>{project.title}</h1>
+                <p className="case-description">{project.description}</p>
+                {project.demoUrl && project.demoUrl !== "#" && (
+                  <Button asChild>
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit website <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                )}
+              </div>
+              <dl className="case-facts">
+                <div>
+                  <dt>Services</dt>
+                  {project.serviceSlugs.map((serviceSlug) => {
+                    const service =
+                      serviceLinks[serviceSlug as keyof typeof serviceLinks];
+                    return (
+                      <dd key={serviceSlug}>
+                        <Link href={service.href}>{service.label}</Link>
                       </dd>
-                    </div>
-                  </dl>
-
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      Related services
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {project.serviceSlugs.map((serviceSlug) => {
-                        const service =
-                          serviceLinks[
-                            serviceSlug as keyof typeof serviceLinks
-                          ];
-                        return (
-                          <Link
-                            key={serviceSlug}
-                            href={service.href}
-                            className="rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-sm font-medium text-[#c8c1ff] transition-colors hover:border-primary/50 hover:text-white"
-                          >
-                            {service.label}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    {project.demoUrl && project.demoUrl !== "#" && (
-                      <Button size="lg" className="rounded-full" asChild>
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <ExternalLink className="mr-2 w-4 h-4" />
-                          Visit Live Website
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+                    );
+                  })}
                 </div>
-              </FadeIn>
+                <div>
+                  <dt>Engagement</dt>
+                  <dd>{engagement?.status ?? "Independent build"}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
 
-        <section className="py-16">
-          <div className="container mx-auto px-4 md:px-6">
-            <FadeIn>
-              <div className="max-w-3xl mx-auto">
-                {projectOverviews[project.id] ? (
-                  <>
-                    <h2 className="text-2xl font-heading font-bold mb-6">
-                      The Challenge
-                    </h2>
-                    <p className="text-foreground/80 leading-relaxed text-lg mb-8">
-                      {projectOverviews[project.id].challenge}
-                    </p>
-
-                    <h2 className="text-2xl font-heading font-bold mb-6">
-                      The Approach
-                    </h2>
-                    <p className="text-foreground/80 leading-relaxed text-lg mb-8">
-                      {projectOverviews[project.id].solution}
-                    </p>
-
-                    <h2 className="text-2xl font-heading font-bold mb-6">
-                      The Result
-                    </h2>
-                    <p className="text-foreground/80 leading-relaxed text-lg">
-                      {projectOverviews[project.id].impact}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="text-2xl font-heading font-bold mb-6">
-                      Project Overview
-                    </h2>
-                    <p className="text-foreground/80 leading-relaxed text-lg">
-                      {project.description}
-                    </p>
-                  </>
-                )}
-
-                {testimonials.map((testimonial) => (
-                  <figure
-                    key={testimonial.id}
-                    className="mt-12 rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8"
-                  >
-                    <div className="mb-4 flex items-center justify-between gap-4">
-                      <Quote className="h-7 w-7 text-primary/70" />
-                      <span className="rounded-full border border-[#8be8ce]/35 bg-[#8be8ce]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#a7f3df]">
-                        {testimonial.relationship}
-                      </span>
-                    </div>
-                    <blockquote className="text-lg leading-relaxed text-foreground/90">
-                      “{testimonial.quote}”
-                    </blockquote>
-                    <figcaption className="mt-5">
-                      <p className="font-heading font-semibold">
-                        {testimonial.name}
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {testimonial.role}
-                      </p>
-                    </figcaption>
-                  </figure>
-                ))}
-
-                {/* Back to Projects Button at Bottom */}
-                <div className="mt-12 pt-8 border-t border-border">
-                  <Button variant="outline" asChild className="rounded-full">
-                    <Link href="/projects">
-                      <ArrowLeft className="mr-2 w-4 h-4" />
-                      Back to All Work
-                    </Link>
-                  </Button>
-                </div>
+        <section className="case-body" aria-labelledby="case-heading">
+          <div className="site-shell">
+            <div className="project-media case-media">
+              <div className="project-screen">
+                <Image
+                  src={project.image}
+                  alt={`Homepage of the ${project.title} website`}
+                  fill
+                  sizes="(min-width: 1240px) 1020px, 87vw"
+                />
               </div>
-            </FadeIn>
+            </div>
+
+            <div className="case-story">
+              <h2 id="case-heading">Project overview</h2>
+              {overview ? (
+                <div className="prose-copy case-copy">
+                  <div>
+                    <h3>The challenge</h3>
+                    <p>{overview.challenge}</p>
+                  </div>
+                  <div>
+                    <h3>The approach</h3>
+                    <p>{overview.solution}</p>
+                  </div>
+                  <div>
+                    <h3>The result</h3>
+                    <p>{overview.impact}</p>
+                  </div>
+                </div>
+              ) : (
+                <p className="prose-copy">{project.description}</p>
+              )}
+            </div>
+
+            {testimonials.map((testimonial) => (
+              <figure
+                key={testimonial.id}
+                className="testimonial case-testimonial"
+              >
+                <Quote size={27} aria-hidden="true" />
+                <blockquote>“{testimonial.quote}”</blockquote>
+                <figcaption>
+                  <strong>{testimonial.name}</strong>
+                  <span>{testimonial.role}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
-        <Footer />
+        <QuickContact />
       </main>
     </>
   );

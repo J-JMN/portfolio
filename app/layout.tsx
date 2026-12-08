@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import SectionLink from "@/components/layout/SectionLink";
 import { Analytics } from "@vercel/analytics/next";
 import { brandInfo, founderInfo } from "@/lib/data";
 import { defaultDescription, siteUrl, socialImage } from "@/lib/site";
+import Navbar from "@/components/layout/Navbar";
+import SiteMotion from "@/components/layout/SiteMotion";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
-
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -160,17 +151,37 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${instrument.variable} ${bricolage.variable} antialiased bg-background text-foreground font-sans`}
-      >
+    <html lang="en-KE" data-scroll-behavior="smooth">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/bricolage-grotesque-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/instrument-sans-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="antialiased bg-background text-foreground font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <SectionLink href="#main-content" className="skip-link">
+          Skip to content
+        </SectionLink>
+        <Navbar />
         {children}
+        <SiteMotion />
+        <Footer />
         <Analytics />
       </body>
     </html>

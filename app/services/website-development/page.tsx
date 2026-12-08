@@ -1,6 +1,6 @@
 import ServicePage from "@/components/services/ServicePage";
 import StructuredData from "@/components/seo/StructuredData";
-import WebsiteDevelopmentArt from "@/components/illustrations/WebsiteDevelopmentArt";
+import Image from "next/image";
 import { projects } from "@/lib/data";
 import { createPageMetadata } from "@/lib/site";
 import {
@@ -41,21 +41,23 @@ export default function WebsiteDevelopmentPage() {
       <StructuredData data={serviceData} />
       <StructuredData data={breadcrumbData} />
       <ServicePage
-        eyebrow="Website design and development"
-        title={
-          <>
-            A website that makes your value{" "}
-            <span className="text-[#a99cff]">clear from the first click.</span>
-          </>
+        title="Website design and development"
+        description="Give visitors a clear view of what you do and an easy way to get in touch, explore a programme or find the information they need."
+        visual={
+          <Image
+            src="/images/intavor-website-design-art.webp"
+            alt=""
+            fill
+            loading="eager"
+            sizes="(min-width: 1280px) 540px, (min-width: 681px) 43vw, 90vw"
+            className="service-art"
+          />
         }
-        description="INTAVOR designs and develops responsive business websites that help the right people understand your organisation, trust what they see, and take the next step."
-        visual={<WebsiteDevelopmentArt />}
         introduction={{
-          eyebrow: "Professional website development",
-          title: "Built around what your audience needs to understand.",
+          title: "A website your audience can use",
           paragraphs: [
-            "A strong business website does more than look polished. It gives your services a clear structure, represents the quality of your work, and makes it easy for visitors to move from interest to action.",
-            "Based in Nairobi, INTAVOR is an independent website design and development studio working with organisations in Kenya and internationally. Every project is led directly by the founder, from structure and design through development and launch.",
+            "We organise your services, programmes and contact options around the questions people bring to your website.",
+            "You work directly with INTAVOR’s founder from the first brief through design, development and launch.",
           ],
         }}
         capabilities={[
@@ -65,26 +67,25 @@ export default function WebsiteDevelopmentPage() {
               "Services, programmes, and key information are organised around the questions your audience arrives with.",
           },
           {
-            title: "Responsive experience",
+            title: "Works across devices",
             description:
               "Every page is designed to remain clear, usable, and consistent across phones, tablets, and larger screens.",
           },
           {
-            title: "Purposeful visual design",
+            title: "Design that fits your brand",
             description:
-              "A considered interface gives your organisation a recognisable presence without distracting from the message.",
+              "Build on your brand’s colours, type and imagery so visitors recognise your organisation.",
           },
           {
-            title: "Useful content control",
+            title: "Make updates yourself",
             description:
-              "Where needed, content management tools make updates practical without requiring technical expertise.",
+              "Give your team a way to edit the pages and information you regularly update.",
           },
         ]}
         audiences={{
-          eyebrow: "Websites shaped around real organisations",
-          title: "The right structure depends on who needs to trust you.",
+          title: "Websites by organisation type",
           description:
-            "INTAVOR does not force every organisation into the same template. The message, content structure, and functionality follow the people the website needs to reach and the action it needs to support.",
+            "The pages and features depend on who needs to use your website and what they come to do.",
           items: [
             {
               title: "Business and corporate websites",
@@ -92,7 +93,7 @@ export default function WebsiteDevelopmentPage() {
                 "Professional websites that explain services clearly, strengthen credibility, and turn interest into useful enquiries.",
             },
             {
-              title: "NGO and nonprofit websites",
+              title: "Non-profit websites",
               description:
                 "Mission-led websites that bring programmes, impact, stories, partners, and ways to get involved into one clear experience.",
             },
@@ -104,23 +105,22 @@ export default function WebsiteDevelopmentPage() {
             {
               title: "Website redesigns",
               description:
-                "A considered rebuild for existing websites that feel outdated, are difficult to navigate, or no longer work well across devices.",
+                "Rebuild an existing site when its design, navigation or phone experience needs to improve.",
             },
           ],
         }}
         includes={{
-          eyebrow: "What the service can include",
-          title: "Everything needed for a credible digital presence.",
+          title: "What your website can include",
           description:
-            "The exact scope follows the organisation and its audience. The work can bring together the public experience, content tools, and enquiry paths needed to support the goal.",
+            "We agree on the pages, features and editing tools your organisation needs before the build.",
           items: [
             "Website strategy and structure",
-            "Responsive interface design",
-            "Frontend development",
-            "Content management",
-            "Contact and enquiry flows",
-            "Performance and accessibility",
-            "Search-ready page foundations",
+            "Design for phones, tablets and computers",
+            "Website development",
+            "Tools to edit your site",
+            "Contact and enquiry forms",
+            "Speed and accessibility checks",
+            "Pages structured for search engines",
             "Optional after-launch care",
           ],
         }}
@@ -133,17 +133,17 @@ export default function WebsiteDevelopmentPage() {
           {
             title: "Structure",
             description:
-              "Shape the content hierarchy, page journeys, and technical requirements before visual decisions take over.",
+              "Agree on which pages to build and how people will move between them.",
           },
           {
             title: "Design and build",
             description:
-              "Create the responsive interface and develop the experience around the agreed direction.",
+              "Design and build the agreed pages and features for different screen sizes.",
           },
           {
             title: "Refine and launch",
             description:
-              "Test the details, improve the experience, and prepare the website for a confident release.",
+              "Check that pages, links and forms work, make final adjustments, and prepare the site to go live.",
           },
         ]}
         relatedProjects={relatedProjects}
@@ -154,10 +154,9 @@ export default function WebsiteDevelopmentPage() {
               "Yes. A redesign can address unclear structure, outdated presentation, weak mobile behaviour, difficult content management, or a website that no longer represents the organisation well.",
           },
           {
-            question:
-              "What makes INTAVOR different from a larger web development agency?",
+            question: "Who will I work with?",
             answer:
-              "INTAVOR is founder-led, so clients work directly with the person responsible for the thinking, design direction, development, and after-launch relationship. The process remains structured without adding layers between the client and the work.",
+              "You work directly with Joseph Mburu, INTAVOR’s founder and developer, from the brief through launch and any ongoing support.",
           },
           {
             question: "Do you work with organisations outside Nairobi?",
@@ -165,14 +164,14 @@ export default function WebsiteDevelopmentPage() {
               "Yes. INTAVOR is based in Nairobi and works with businesses and organisations in Kenya and internationally.",
           },
           {
-            question: "Can the website include a content management system?",
+            question: "Can my team update the website?",
             answer:
               "Yes. Where regular updates are important, the project can include content tools suited to the information your team needs to manage.",
           },
           {
             question: "Will the website work properly on mobile devices?",
             answer:
-              "Yes. Responsive behaviour is considered throughout the design and development process so the experience remains clear across screen sizes.",
+              "Yes. We design and test the site for phones, tablets and larger screens.",
           },
           {
             question: "Can INTAVOR support the website after launch?",

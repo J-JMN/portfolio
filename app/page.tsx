@@ -3,8 +3,6 @@ import ServicesStrip from "@/components/home/ServicesStrip";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import ClientTestimonials from "@/components/home/ClientTestimonials";
 import QuickContact from "@/components/home/QuickContact";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import { createPageMetadata, defaultDescription } from "@/lib/site";
 
 export const metadata = createPageMetadata({
@@ -16,14 +14,12 @@ export const metadata = createPageMetadata({
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden">
-      <Navbar />
+    <main id="main-content" tabIndex={-1}>
       <Hero />
-      <ServicesStrip />
       <FeaturedProjects />
+      <ServicesStrip />
       <ClientTestimonials />
       <QuickContact />
-      <Footer />
     </main>
   );
 }

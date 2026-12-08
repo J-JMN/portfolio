@@ -1,6 +1,6 @@
 import ServicePage from "@/components/services/ServicePage";
 import StructuredData from "@/components/seo/StructuredData";
-import WebApplicationArt from "@/components/illustrations/WebApplicationArt";
+import Image from "next/image";
 import { projects } from "@/lib/data";
 import { createPageMetadata } from "@/lib/site";
 import {
@@ -41,99 +41,101 @@ export default function WebApplicationDevelopmentPage() {
       <StructuredData data={serviceData} />
       <StructuredData data={breadcrumbData} />
       <ServicePage
-        eyebrow="Custom web application development"
-        title={
-          <>
-            Digital tools shaped around{" "}
-            <span className="text-[#a99cff]">how your organisation works.</span>
-          </>
+        title="Custom web application development"
+        description="Give customers a way to book, send enquiries or use a service online, with tools for your team to manage the work that follows."
+        visual={
+          <Image
+            src="/images/intavor-web-applications-art.webp"
+            alt=""
+            fill
+            loading="eager"
+            sizes="(min-width: 1280px) 540px, (min-width: 681px) 43vw, 90vw"
+            className="service-art"
+          />
         }
-        description="INTAVOR designs and develops custom web applications that turn services, workflows, and administration into clear, connected digital experiences."
-        visual={<WebApplicationArt />}
         introduction={{
-          eyebrow: "Purpose-built web applications",
-          title: "When the experience needs to do more than present information.",
+          title: "Bring customer and staff tasks together",
           paragraphs: [
-            "Some organisations need more than a conventional website. They need customers to book, enquire, access useful content, or move through a service while internal teams manage what happens behind the scenes.",
-            "INTAVOR brings those public and administrative needs into one considered web application, with the workflow shaped around the real goal rather than forced into an unrelated template.",
+            "An application can connect what customers do online with what your team does next. A consultancy, for example, can let clients book calls and give staff one place to manage those bookings and enquiries.",
+            "We design the customer experience and the staff tools together so each person can find what they need and complete their part of the work.",
           ],
         }}
         capabilities={[
           {
-            title: "Connected workflows",
+            title: "Steps that work together",
             description:
               "Turn multi-step services and repeated administrative work into clear processes that are easier to follow and manage.",
           },
           {
-            title: "Useful integrations",
+            title: "Connect the tools you use",
             description:
-              "Connect the application to the communication, scheduling, or other services required by the workflow.",
+              "Connect calendars, email, or other services your team already uses where the tools allow it.",
           },
           {
-            title: "Administrative tools",
+            title: "Tools for your team",
             description:
               "Give teams practical ways to manage content, enquiries, bookings, and other operational information.",
           },
           {
-            title: "Clear user journeys",
+            title: "Tasks that are easy to follow",
             description:
-              "Keep complex functionality understandable so customers and staff can complete important tasks with less friction.",
+              "Make it clear what customers and staff need to do at each step.",
           },
         ]}
         includes={{
-          eyebrow: "What the service can include",
-          title: "Public experiences and the systems behind them.",
+          title: "What your application can include",
           description:
-            "Each application is scoped around the workflow it needs to support. Relevant functionality is brought together without adding complexity that the organisation does not need.",
+            "We agree on which tasks to support and which tools to connect before development starts.",
           items: [
-            "Workflow planning",
-            "Responsive application interfaces",
-            "Booking and enquiry flows",
-            "Transactional email handling",
+            "Planning how tasks fit together",
+            "Design for phones, tablets and computers",
+            "Online bookings and enquiries",
+            "Automatic booking and enquiry emails",
             "Content and publishing tools",
-            "Private administrative dashboards",
-            "Third-party integrations",
-            "Testing and deployment",
+            "Private tools for staff",
+            "Connections to tools you already use",
+            "Testing and launch",
           ],
         }}
         process={[
           {
-            title: "Map the workflow",
+            title: "Map the work",
             description:
               "Understand the people, decisions, information, and actions involved from beginning to end.",
           },
           {
-            title: "Define the system",
+            title: "Agree on the scope",
             description:
-              "Turn the workflow into a clear product structure, technical direction, and practical project scope.",
+              "Agree on the tasks, screens and connections the application needs.",
           },
           {
             title: "Build and connect",
             description:
-              "Develop the interface, application logic, administrative tools, and required integrations.",
+              "Build the customer screens and staff tools, then connect the agreed services.",
           },
           {
             title: "Test and release",
             description:
-              "Verify the important paths, refine the experience, and prepare the application for dependable use.",
+              "Test the tasks people need to complete, fix any issues, and prepare for launch.",
           },
         ]}
         relatedProjects={relatedProjects}
         questions={[
           {
-            question: "What is the difference between a website and a web application?",
+            question:
+              "What is the difference between a website and a web application?",
             answer:
               "A website primarily presents information and guides visitors towards a next step. A web application also supports interactive tasks or workflows such as bookings, content management, enquiries, dashboards, or connected services.",
           },
           {
-            question: "Can the application include an administrative dashboard?",
+            question: "Can my team manage the application?",
             answer:
-              "Yes. Where the workflow requires internal management, the application can include private tools for content, enquiries, bookings, publishing, or other relevant information.",
+              "Yes. Staff can have a private area to manage content, enquiries, bookings or other work the application needs to support.",
           },
           {
-            question: "Can existing services be integrated?",
+            question: "Can it connect with tools we already use?",
             answer:
-              "Yes. Integrations can be included where an external service is useful to the workflow. The appropriate approach depends on the service and the access it provides.",
+              "Yes, if the service supports the connection. We check which tools can work together during planning.",
           },
           {
             question: "Do you work with organisations outside Nairobi?",

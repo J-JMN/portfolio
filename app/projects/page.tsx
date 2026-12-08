@@ -1,8 +1,6 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import PageBanner from "@/components/layout/PageBanner";
-import WorkArt from "@/components/illustrations/WorkArt";
 import ProjectGrid from "@/components/projects/ProjectGrid";
+import QuickContact from "@/components/home/QuickContact";
 import { createPageMetadata } from "@/lib/site";
 
 export const metadata = createPageMetadata({
@@ -14,21 +12,13 @@ export const metadata = createPageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden">
-      <Navbar />
+    <main id="main-content" tabIndex={-1}>
       <PageBanner
-        eyebrow="Selected client work"
-        title={
-          <>
-            Every screen should earn its place.{" "}
-            <span className="text-[#a99cff]">Every journey should lead somewhere.</span>
-          </>
-        }
-        description="Selected websites and web applications shaped around what each organisation needs people to understand, trust, and do."
-        visual={<WorkArt />}
+        title="Client work"
+        description="Websites and web applications for organisations in education, technology, consultancy and community development."
       />
       <ProjectGrid />
-      <Footer />
+      <QuickContact />
     </main>
   );
 }
