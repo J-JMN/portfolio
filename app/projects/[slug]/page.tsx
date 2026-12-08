@@ -7,6 +7,7 @@ import QuickContact from "@/components/home/QuickContact";
 import StructuredData from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
 import { clientEngagements, clientTestimonials, projects } from "@/lib/data";
+import { openGraphSite } from "@/lib/site";
 import { createBreadcrumbStructuredData } from "@/lib/structured-data";
 
 type ProjectPageProps = {
@@ -81,6 +82,10 @@ export async function generateMetadata({
   const title = `${project.title} Website Project`;
   const description = `${project.description} Explore the website development approach used by INTAVOR.`;
   const path = `/projects/${project.slug}`;
+  const image = {
+    url: project.image,
+    alt: `${project.title} website designed and developed by INTAVOR`,
+  };
 
   return {
     title,
@@ -89,22 +94,18 @@ export async function generateMetadata({
       canonical: path,
     },
     openGraph: {
+      ...openGraphSite,
       title: `${title} | INTAVOR`,
       description,
       url: path,
       type: "article",
-      images: [
-        {
-          url: project.image,
-          alt: `${project.title} website designed and developed by INTAVOR`,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | INTAVOR`,
       description,
-      images: [project.image],
+      images: [image],
     },
   };
 }

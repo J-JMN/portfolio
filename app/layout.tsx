@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionLink from "@/components/layout/SectionLink";
 import { Analytics } from "@vercel/analytics/next";
 import { brandInfo, founderInfo } from "@/lib/data";
-import { defaultDescription, siteUrl, socialImage } from "@/lib/site";
+import { defaultDescription, openGraphSite, siteUrl, socialImage } from "@/lib/site";
 import Navbar from "@/components/layout/Navbar";
 import SiteMotion from "@/components/layout/SiteMotion";
 import Footer from "@/components/layout/Footer";
@@ -40,18 +40,17 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
+    ...openGraphSite,
     title: "Website Development Studio in Nairobi, Kenya | INTAVOR",
     description: defaultDescription,
     type: "website",
-    siteName: "INTAVOR",
-    locale: "en_KE",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Website Development Studio in Nairobi, Kenya | INTAVOR",
     description: defaultDescription,
-    images: [socialImage.url],
+    images: [socialImage],
   },
 };
 

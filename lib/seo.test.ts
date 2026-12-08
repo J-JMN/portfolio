@@ -67,8 +67,9 @@ describe("SEO routes and structured data", () => {
 
   it("declares the social image's actual dimensions", () => {
     expect(socialImage).toMatchObject({
-      width: 1640,
-      height: 624,
+      url: "/brand/social/intavor-preview.jpg",
+      width: 1200,
+      height: 630,
     });
   });
 });

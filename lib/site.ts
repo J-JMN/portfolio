@@ -3,13 +3,18 @@ import type { Metadata } from "next";
 export const siteUrl = "https://intavor.co.ke";
 
 export const defaultDescription =
-  "INTAVOR is a Nairobi website development studio creating purposeful business websites and custom web applications for organisations in Kenya and internationally.";
+  "INTAVOR is a founder-led web development studio in Nairobi. Work directly with Joseph Mburu to design and build your website or custom web application.";
+
+export const openGraphSite = {
+  siteName: "INTAVOR",
+  locale: "en_KE",
+} as const;
 
 export const socialImage = {
-  url: "/brand/social/facebook-cover.png",
-  width: 1640,
-  height: 624,
-  alt: "INTAVOR. Tech built with intention.",
+  url: "/brand/social/intavor-preview.jpg",
+  width: 1200,
+  height: 630,
+  alt: "INTAVOR. Websites and web applications. Founder-led web studio in Nairobi.",
 } as const;
 
 type PageMetadata = {
@@ -34,6 +39,7 @@ export function createPageMetadata({
       canonical: path,
     },
     openGraph: {
+      ...openGraphSite,
       title: socialTitle,
       description,
       url: path,
@@ -44,7 +50,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [socialImage.url],
+      images: [socialImage],
     },
   };
 }
