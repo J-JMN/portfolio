@@ -1,4 +1,5 @@
 import PageBanner from "@/components/layout/PageBanner";
+import WorkHeroArt from "@/components/illustrations/WorkHeroArt";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import QuickContact from "@/components/home/QuickContact";
 import { createPageMetadata } from "@/lib/site";
@@ -16,6 +17,7 @@ export default function ProjectsPage() {
       <PageBanner
         title="Client work"
         description="Websites and web applications for organisations in education, technology, consultancy and community development."
+        backdrop={<WorkHeroArt />}
       />
       <ProjectGrid />
       <QuickContact />

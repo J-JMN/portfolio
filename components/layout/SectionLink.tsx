@@ -13,6 +13,7 @@ type SectionLinkProps = Omit<
 export default function SectionLink({ href, ...props }: SectionLinkProps) {
   return (
     <Link
+      prefetch={false}
       {...props}
       href={href}
       onNavigate={() => {

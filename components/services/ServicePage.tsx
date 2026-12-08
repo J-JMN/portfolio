@@ -1,3 +1,5 @@
+import BookingHandoff from "@/components/illustrations/BookingHandoff";
+import WebsiteHeroArt from "@/components/illustrations/WebsiteHeroArt";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import QuickContact from "@/components/home/QuickContact";
@@ -12,7 +14,7 @@ type TextItem = { title: string; description: string };
 type ServicePageProps = {
   title: string;
   description: string;
-  visual: React.ReactNode;
+  illustration: "websites" | "applications";
   introduction: { title: string; paragraphs: string[] };
   capabilities: TextItem[];
   audiences?: { title: string; description: string; items: TextItem[] };
@@ -25,7 +27,7 @@ type ServicePageProps = {
 export default function ServicePage({
   title,
   description,
-  visual,
+  illustration,
   introduction,
   capabilities,
   audiences,
@@ -39,7 +41,7 @@ export default function ServicePage({
       <PageBanner
         title={title}
         description={description}
-        visual={visual}
+        visual={illustration === "websites" ? <WebsiteHeroArt /> : undefined}
         actions={
           <Button asChild>
             <Link href="/contact">
@@ -51,7 +53,7 @@ export default function ServicePage({
 
       <section className="site-section">
         <div className="site-shell">
-          <div className="editorial-grid">
+          <div className={illustration === "applications" ? "application-overview" : "editorial-grid"}>
             <div className="section-intro">
               <h2>{introduction.title}</h2>
             </div>
@@ -60,6 +62,7 @@ export default function ServicePage({
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            {illustration === "applications" && <BookingHandoff />}
           </div>
           <ul className="capability-list" data-reveal="sequence">
             {capabilities.map((item) => (

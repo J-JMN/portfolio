@@ -16,8 +16,19 @@ export default function SiteMotion() {
     if (!main) return;
 
     const pending = new Set<HTMLElement>();
+    const illustrations = main.querySelectorAll("[data-illustration-loop]");
     const observer = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries) {
+      for (const { intersectionRatio, isIntersecting, target } of entries) {
+        const illustration = target.getAttribute("data-illustration-loop");
+        if (illustration !== null) {
+          const minimumVisible = illustration === "half-visible" ? 0.5 : 0;
+          target.toggleAttribute(
+            "data-motion-offscreen",
+            !isIntersecting || intersectionRatio < minimumVisible,
+          );
+          continue;
+        }
+
         if (
           !isIntersecting ||
           !(target instanceof HTMLElement) ||
@@ -29,17 +40,22 @@ export default function SiteMotion() {
         target.setAttribute("data-in-view", "");
         observer.unobserve(target);
       }
-    });
+    }, { threshold: [0, 0.5] });
 
     function reset() {
       observer.disconnect();
       for (const target of pending) target.removeAttribute("data-reveal-ready");
+      for (const illustration of illustrations) {
+        illustration.removeAttribute("data-motion-offscreen");
+      }
       pending.clear();
     }
 
     const syncMotion = () => {
       reset();
       if (motionPreference.matches) return;
+
+      for (const illustration of illustrations) observer.observe(illustration);
 
       const targets = main.querySelectorAll<HTMLElement>(
         '[data-reveal]:not([data-reveal="sequence"], [data-in-view]), [data-reveal="sequence"] > :not([data-in-view])',

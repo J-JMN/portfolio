@@ -1,7 +1,7 @@
+import AboutBuildArt from "@/components/illustrations/AboutBuildArt";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageBanner from "@/components/layout/PageBanner";
-import StudioMark from "@/components/illustrations/StudioMark";
 import QuickContact from "@/components/home/QuickContact";
 import { Button } from "@/components/ui/button";
 import { founderInfo } from "@/lib/data";
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageBanner
         title="An independent web studio in Nairobi."
         description="INTAVOR designs and builds websites and web applications for organisations in Kenya and internationally."
-        visual={<StudioMark />}
+        backdrop={<AboutBuildArt />}
       />
 
       <section className="site-section" aria-labelledby="about-founder">

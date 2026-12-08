@@ -1,6 +1,5 @@
 import ServicePage from "@/components/services/ServicePage";
 import StructuredData from "@/components/seo/StructuredData";
-import Image from "next/image";
 import { projects } from "@/lib/data";
 import { createPageMetadata } from "@/lib/site";
 import {
@@ -43,16 +42,7 @@ export default function WebApplicationDevelopmentPage() {
       <ServicePage
         title="Custom web application development"
         description="Give customers a way to book, send enquiries or use a service online, with tools for your team to manage the work that follows."
-        visual={
-          <Image
-            src="/images/intavor-web-applications-art.webp"
-            alt=""
-            fill
-            loading="eager"
-            sizes="(min-width: 1280px) 540px, (min-width: 681px) 43vw, 90vw"
-            className="service-art"
-          />
-        }
+        illustration="applications"
         introduction={{
           title: "Bring customer and staff tasks together",
           paragraphs: [

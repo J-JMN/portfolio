@@ -37,6 +37,7 @@ export default function Navbar() {
     "closed",
   );
   const servicesOpen = servicesMenu !== "closed";
+  const navPrefetch = headerVisible && (!isMobile || menuOpen) ? undefined : false;
   const header = useRef<HTMLElement>(null);
   const disclosure = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -138,6 +139,7 @@ export default function Navbar() {
         <div className="site-shell header-inner">
           <Link
             href="/"
+            prefetch={isHome ? false : undefined}
             aria-label="INTAVOR home"
             className="brand-link"
             onClick={closeNavigation}
@@ -154,6 +156,7 @@ export default function Navbar() {
           >
             <Link
               href="/contact"
+              prefetch={headerVisible ? undefined : false}
               aria-current={pathname === "/contact" ? "page" : undefined}
               onClick={closeNavigation}
             >
@@ -192,6 +195,7 @@ export default function Navbar() {
               aria-current={pathname === "/" ? "page" : undefined}
               data-active={pathname === "/"}
               href="/"
+              prefetch={isHome ? false : navPrefetch}
               onClick={closeNavigation}
               onNavigate={scrollHome}
             >
@@ -202,6 +206,7 @@ export default function Navbar() {
               aria-current={pathname === "/projects" ? "page" : undefined}
               data-active={pathname.startsWith("/projects")}
               href="/projects"
+              prefetch={navPrefetch}
               onClick={closeNavigation}
             >
               Work
@@ -272,6 +277,7 @@ export default function Navbar() {
                     <Link
                       key={service.href}
                       href={service.href}
+                      prefetch={servicesOpen ? navPrefetch : false}
                       aria-current={
                         pathname === service.href ? "page" : undefined
                       }
@@ -292,6 +298,7 @@ export default function Navbar() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 data-active={pathname === item.href}
                 href={item.href}
+                prefetch={navPrefetch}
                 onClick={closeNavigation}
               >
                 {item.label}
@@ -307,6 +314,7 @@ export default function Navbar() {
           >
             <Link
               href="/contact"
+              prefetch={headerVisible ? undefined : false}
               aria-current={pathname === "/contact" ? "page" : undefined}
               onClick={closeNavigation}
             >

@@ -70,8 +70,8 @@ components/                  Website sections and reusable UI
 lib/data.ts                  Shared brand, founder, testimonial, service, engagement, and project data
 lib/contact*.ts              Contact-form validation and email delivery
 lib/site.ts                  Canonical origin and shared metadata
-public/brand/                Website logos and social profile graphics
-public/brand/social/         Profile image and Facebook cover
+public/brand/                Website and contact-email branding
+public/brand/social/         Link preview and organisation profile image
 public/images/               Project images used by the website
 ```
 
@@ -100,19 +100,18 @@ Open `http://localhost:3000`.
 | `npm run build` | Type-check and build the production website |
 | `npm run start` | Serve an existing production build |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run the contact-form tests |
+| `npm test` | Run the contact-form and SEO tests |
 
 ### Website content
 
 Shared website content is in `lib/data.ts`:
 
-- `brandInfo` — brand wording, email, location, and availability;
+- `brandInfo` — brand wording and contact details;
 - `founderInfo` — public founder identity and role;
-- `clientTestimonials` — approved client testimonial copy and relationships;
+- `clientTestimonials` — approved testimonials and related projects;
 - `services` — website development, web applications, and after-launch care;
-- `clientEngagements` — ongoing support relationships;
-- `projects` — selected website work; and
-- `highlights` — About-page figures.
+- `clientEngagements` — ongoing support relationships; and
+- `projects` — selected website work.
 
 Service-page content is route-local under `app/services/`. Theme colours are in
 `app/globals.css`. Brand and social-preview assets remain under `public/brand/`;

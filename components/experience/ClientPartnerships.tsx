@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { clientEngagements, projects } from "@/lib/data";
+import CareCycle from "@/components/illustrations/CareCycle";
 
 const projectSlugs = new Map(
   projects.map((project) => [project.id, project.slug]),
@@ -14,12 +15,15 @@ export default function ClientPartnerships() {
       aria-labelledby="partnerships-title"
     >
       <div className="site-shell">
-        <div className="section-heading section-heading-with-copy">
-          <h2 id="partnerships-title">After-launch care</h2>
-          <p>
-            If INTAVOR built your site, you can arrange ongoing content updates,
-            improvements and technical support.
-          </p>
+        <div className="care-overview">
+          <div className="section-intro">
+            <h2 id="partnerships-title">After-launch care</h2>
+            <p>
+              If INTAVOR built your site, you can arrange ongoing content updates,
+              improvements and technical support.
+            </p>
+          </div>
+          <CareCycle />
         </div>
         <div className="partnership-grid" data-reveal="sequence">
           {clientEngagements.map((engagement) => (

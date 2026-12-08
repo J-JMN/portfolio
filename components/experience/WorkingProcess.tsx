@@ -28,9 +28,9 @@ export default function WorkingProcess() {
         <div className="section-heading">
           <h2>From brief to launch</h2>
         </div>
-        <ol className="step-list" data-reveal="sequence">
+        <ol className="step-list experience-steps" role="list">
           {steps.map((step, index) => (
-            <li key={step.title}>
+            <li key={step.title} data-illustration-loop>
               <span className="step-number" aria-hidden="true">
                 {index + 1}
               </span>

@@ -1,6 +1,5 @@
 import ServicePage from "@/components/services/ServicePage";
 import StructuredData from "@/components/seo/StructuredData";
-import Image from "next/image";
 import { projects } from "@/lib/data";
 import { createPageMetadata } from "@/lib/site";
 import {
@@ -43,16 +42,7 @@ export default function WebsiteDevelopmentPage() {
       <ServicePage
         title="Website design and development"
         description="Give visitors a clear view of what you do and an easy way to get in touch, explore a programme or find the information they need."
-        visual={
-          <Image
-            src="/images/intavor-website-design-art.webp"
-            alt=""
-            fill
-            loading="eager"
-            sizes="(min-width: 1280px) 540px, (min-width: 681px) 43vw, 90vw"
-            className="service-art"
-          />
-        }
+        illustration="websites"
         introduction={{
           title: "A website your audience can use",
           paragraphs: [

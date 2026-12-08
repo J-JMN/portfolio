@@ -9,7 +9,7 @@ export default function ServicesStrip() {
       className="site-section services-strip"
       aria-labelledby="services-title"
     >
-      <div className="site-shell">
+      <div className="site-shell service-overview">
         <div className="section-heading">
           <h2 id="services-title">What we do</h2>
         </div>
@@ -20,16 +20,13 @@ export default function ServicesStrip() {
               key={service.href}
               className="service-tile"
             >
-              <div className="service-tile-icons">
-                <span className="service-icon">
-                  <service.icon size={21} aria-hidden="true" />
-                </span>
-                <span className="arrow-button">
-                  <ArrowUpRight size={19} aria-hidden="true" />
-                </span>
+              <div>
+                <h3>{service.label}</h3>
+                <p>{service.summary}</p>
               </div>
-              <h3>{service.label}</h3>
-              <p>{service.summary}</p>
+              <span className="arrow-button">
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </span>
             </Link>
           ))}
         </div>

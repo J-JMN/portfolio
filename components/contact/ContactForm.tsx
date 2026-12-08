@@ -178,7 +178,7 @@ export default function ContactForm() {
                   <FormItem>
                     <FormLabel>Message</FormLabel>
                     <FormControl>
-                      <Textarea rows={5} {...field} />
+                      <Textarea rows={4} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

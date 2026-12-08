@@ -19,6 +19,7 @@ export default function Hero() {
           alt=""
           fill
           preload
+          fetchPriority="high"
           sizes="(min-width: 1440px) 1000px, (min-width: 768px) 70vw, 100vw"
         />
       </div>
@@ -40,7 +41,7 @@ export default function Hero() {
           </p>
           <div className="button-row">
             <Button size="lg" asChild className="project-cta">
-              <Link href="/contact">
+              <Link href="/contact" prefetch={false}>
                 Start a project <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>

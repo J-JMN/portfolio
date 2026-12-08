@@ -150,7 +150,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-KE" data-scroll-behavior="smooth">
+    <html lang="en-KE" className="dark" data-scroll-behavior="smooth">
       <head>
         <link
           rel="preload"
