@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import SectionLink from "@/components/layout/SectionLink";
 import { Button } from "@/components/ui/button";
+import { founderInfo } from "@/lib/data";
 
 export default function Hero() {
   return (
@@ -34,8 +35,8 @@ export default function Hero() {
             <span>A better web</span> <span>for good work.</span>
           </h1>
           <p className="hero-description">
-            INTAVOR designs and builds websites and web applications for
-            businesses and organisations in Kenya and beyond.
+            Work directly with {founderInfo.name}, INTAVOR’s founder and
+            developer, to design and build your website or web application.
           </p>
           <div className="button-row">
             <Button size="lg" asChild className="project-cta">
