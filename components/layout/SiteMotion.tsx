@@ -15,42 +15,50 @@ export default function SiteMotion() {
     const main = document.getElementById("main-content");
     if (!main) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const groupOffsets = new Map<Element, number>();
-
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting || !(target instanceof HTMLElement)) continue;
-
-          const group = target.parentElement;
-          if (group?.dataset.reveal === "sequence") {
-            const offset = groupOffsets.get(group) ?? 0;
-            target.style.setProperty("--reveal-delay", `${offset * 110}ms`);
-            groupOffsets.set(group, offset + 1);
-          }
-
-          target.setAttribute("data-in-view", "");
-          observer.unobserve(target);
+    const pending = new Set<HTMLElement>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (
+          !isIntersecting ||
+          !(target instanceof HTMLElement) ||
+          !pending.delete(target)
+        ) {
+          continue;
         }
-      },
-      { rootMargin: "0px 0px -13% 0px", threshold: 0.06 },
-    );
 
-    function syncMotion() {
+        target.setAttribute("data-in-view", "");
+        observer.unobserve(target);
+      }
+    });
+
+    function reset() {
       observer.disconnect();
-      if (motionPreference.matches) return;
-      main
-        ?.querySelectorAll(
-          '[data-reveal]:not([data-reveal="sequence"], [data-in-view]), [data-reveal="sequence"] > :not([data-in-view])',
-        )
-        .forEach((element) => observer.observe(element));
+      for (const target of pending) target.removeAttribute("data-reveal-ready");
+      pending.clear();
     }
+
+    const syncMotion = () => {
+      reset();
+      if (motionPreference.matches) return;
+
+      const targets = main.querySelectorAll<HTMLElement>(
+        '[data-reveal]:not([data-reveal="sequence"], [data-in-view]), [data-reveal="sequence"] > :not([data-in-view])',
+      );
+      const belowViewport = Array.from(targets).filter(
+        (target) => target.getBoundingClientRect().top >= window.innerHeight,
+      );
+      for (const target of belowViewport) {
+        target.setAttribute("data-reveal-ready", "");
+        pending.add(target);
+        observer.observe(target);
+      }
+    };
 
     syncMotion();
     motionPreference.addEventListener("change", syncMotion);
 
     return () => {
-      observer.disconnect();
+      reset();
       motionPreference.removeEventListener("change", syncMotion);
     };
   }, [pathname]);

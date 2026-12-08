@@ -1,23 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-page-enter] {
-    animation: page-arrive 820ms var(--reveal-ease) backwards;
-  }
-
-  .home-hero-copy[data-page-enter] {
-    animation: none;
-  }
-
-  .home-hero-copy h1 span {
-    animation: hero-phrase 1120ms var(--reveal-ease) backwards;
-    animation-delay: 110ms;
-  }
-
-  .home-hero-copy h1 span + span {
-    animation-delay: 310ms;
-  }
-
-  .home-hero-copy .hero-description {
-    animation: page-arrive 900ms var(--reveal-ease) 430ms backwards;
+    animation: page-arrive 680ms var(--reveal-ease);
   }
 
   .home-hero .project-cta {
@@ -45,23 +28,23 @@
     animation: artwork-settle 1260ms var(--reveal-ease) backwards;
   }
 
-  [data-reveal][data-in-view] {
-    animation: scroll-arrive 850ms var(--reveal-ease) backwards;
+  [data-reveal-ready] {
+    opacity: 0;
   }
 
-  :is(.project-grid, .testimonial-grid, .about-layout)
-    > [data-in-view]:nth-child(even) {
-    animation-delay: 115ms;
+  :where([data-reveal-ready])[data-in-view] {
+    --reveal-opacity-transition: opacity 560ms var(--reveal-ease);
+    opacity: 1;
+    transition: var(--reveal-opacity-transition);
   }
 
-  [data-reveal="sequence"] > [data-in-view] {
-    animation: point-arrive 760ms var(--reveal-ease) backwards;
-    animation-delay: var(--reveal-delay, 0ms);
+  [data-reveal-ready]:focus-within {
+    opacity: 1;
+    transition-duration: 0s;
   }
 
   .step-list > li[data-in-view]:not(:last-child)::before {
-    animation: draw-step-line 760ms var(--reveal-ease) backwards;
-    animation-delay: calc(var(--reveal-delay, 0ms) + 155ms);
+    animation: draw-step-line 600ms var(--reveal-ease);
   }
 
   .service-navigation[data-open="true"] a {
@@ -122,36 +105,13 @@
 
 @keyframes page-arrive {
   from {
-    opacity: 0.38;
-    transform: translateY(0.42rem);
-  }
-}
-
-@keyframes hero-phrase {
-  from {
-    opacity: 0.22;
-    transform: translateY(0.66rem);
-  }
-}
-
-@keyframes point-arrive {
-  from {
-    opacity: 0.28;
-    transform: translateY(0.55rem);
+    opacity: 0.48;
   }
 }
 
 @keyframes artwork-settle {
   from {
     opacity: 0.48;
-    scale: 1.025;
-  }
-}
-
-@keyframes scroll-arrive {
-  from {
-    opacity: 0.36;
-    transform: translateY(0.67rem);
   }
 }
 

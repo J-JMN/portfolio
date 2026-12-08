@@ -693,7 +693,8 @@
   transition:
     background-color 220ms,
     border-color 220ms,
-    transform 260ms var(--ease-out);
+    transform 260ms var(--ease-out),
+    var(--reveal-opacity-transition, opacity 0s);
 }
 
 :is(.service-tile, .partnership-tile):is(:hover, :focus-visible) {
